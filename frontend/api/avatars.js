@@ -5,6 +5,9 @@ dotenv.config()
 const uri = `mongodb+srv://Scientists:${process.env.MONGO_PWD}@cluster0.qivnnso.mongodb.net/results?retryWrites=true&w=majority`
 const client = new MongoClient(uri)
 
+// Set to true to hide real names and avatars from visitors who aren't signed in
+const ANONYMISE = false
+
 export async function GET(request) {
   const { searchParams } = new URL(request.url)
   const id = searchParams.get('user_id')
@@ -39,7 +42,7 @@ export async function GET(request) {
     })
 
   const userIds = players.map(p => p.user_id)
-  if (!userIds.includes(id)) {
+  if (ANONYMISE && !userIds.includes(id)) {
     users.forEach((u, i) => { // if user is not signed in or not in guild -> anonymise avatars 
       const anonymise = players.reduce((acc, player, i) => {
         acc[player.name] = `Player ${i + 1}`
