@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import useSWR from 'swr'
 import fetcher from '../utility/fetcher'
+import { saveUserId } from '../utility/userId'
 
 const SignIn = () => {
   const [userData, setUserData] = useState(null)
@@ -39,7 +40,7 @@ const SignIn = () => {
 
   useEffect(() => {
     if (authenticated && userData) {
-      localStorage.setItem('discord_user_id', userData.id)
+      saveUserId(userData.id)
       setUser(`${userData.username}#${userData.discriminator}`)
       setAvatar(`https://cdn.discordapp.com/avatars/${userData.id}/${userData.avatar}.png`)
     }

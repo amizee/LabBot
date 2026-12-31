@@ -1,17 +1,15 @@
 import { createContext, useContext, useState, useEffect } from "react"
 import useSWR from "swr"
 import fetcher from "../utility/fetcher"
+import { useUserId, withUserId } from "../utility/userId"
 
 const AvatarsContext = createContext(undefined)
 
 const useAvatars = () => useContext(AvatarsContext)
 
 const AvatarsProvider = ({ children }) => {
-  const userId = localStorage.getItem('discord_user_id')
-  const { data: avatarsData } = useSWR(
-    userId ? `/api/avatars?user_id=${encodeURIComponent(userId)}` : null,
-    fetcher
-  )
+  const userId = useUserId()
+  const { data: avatarsData } = useSWR(withUserId('/api/avatars', userId), fetcher)
   const [avatars, setAvatars] = useState([])
 
   useEffect(() => {
